@@ -1,6 +1,8 @@
 using ElevatorSystem.Api.Services;
 using ElevatorSystem.Application.Interfaces;
 using ElevatorSystem.Domain.Interfaces;
+using ElevatorSystem.Infrastructure.Configuration;
+using Microsoft.Extensions.Options;
 
 namespace ElevatorSystem.Api.Extensions;
 
@@ -68,10 +70,23 @@ public static class EndpointExtensions
             .WithTags("Calls")
             .RequireAuthorization();
 
-        group.MapPost("/", async (CallRequest request, IElevatorSystemFacade facade, IUnitOfWork unitOfWork) =>
+        group.MapPost("/", async (
+            CallRequest request,
+            IElevatorSystemFacade facade,
+            IUnitOfWork unitOfWork,
+            IOptions<ElevatorOptions> options) =>
         {
-            if (request.FromFloor < 1 || request.ToFloor < 1 || request.FromFloor == request.ToFloor)
-                return Results.BadRequest("Invalid floor request");
+            var maxFloor = options.Value.NumberOfFloors;
+
+            // Validate floor range
+            if (request.FromFloor < 1 || request.FromFloor > maxFloor)
+                return Results.BadRequest($"FromFloor must be between 1 and {maxFloor}");
+
+            if (request.ToFloor < 1 || request.ToFloor > maxFloor)
+                return Results.BadRequest($"ToFloor must be between 1 and {maxFloor}");
+
+            if (request.FromFloor == request.ToFloor)
+                return Results.BadRequest("FromFloor and ToFloor must be different");
 
             var call = facade.RequestElevator(request.FromFloor, request.ToFloor);
 

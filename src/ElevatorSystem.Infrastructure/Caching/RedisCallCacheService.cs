@@ -71,18 +71,19 @@ public sealed class RedisCallCacheService : ICallCacheService
             return [];
 
         var pendingIds = JsonSerializer.Deserialize<List<Guid>>(pendingIdsJson, JsonOptions) ?? [];
-        var calls = new List<ElevatorCall>();
 
-        foreach (var id in pendingIds)
-        {
-            var call = await GetCallAsync(id, cancellationToken);
-            if (call != null && !call.IsCompleted)
-            {
-                calls.Add(call);
-            }
-        }
+        if (pendingIds.Count == 0)
+            return [];
 
-        return calls;
+        // Fetch all calls in parallel to avoid N+1 problem
+        var fetchTasks = pendingIds.Select(id => GetCallAsync(id, cancellationToken));
+        var results = await Task.WhenAll(fetchTasks);
+
+        // Filter out null and completed calls
+        return results
+            .Where(call => call is not null && !call.IsCompleted)
+            .Cast<ElevatorCall>()
+            .ToList();
     }
 
     private async Task AddToPendingSetAsync(Guid callId, CancellationToken cancellationToken)

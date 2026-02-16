@@ -113,10 +113,21 @@ public sealed class ElevatorControllerService : BackgroundService
 
             _logger.Log($"[SYSTEM] Restored {states.Count} elevator states from database");
         }
+        catch (OperationCanceledException)
+        {
+            // Shutdown requested - don't log as error
+            throw;
+        }
         catch (Exception ex)
         {
-            _logger.Log($"[SYSTEM] Failed to restore elevator states: {ex.Message}");
-            _logger.Log("[SYSTEM] Elevators starting at floor 1");
+            // Log full exception details for debugging
+            _logger.Log($"[SYSTEM] WARNING: Failed to restore elevator states");
+            _logger.Log($"[SYSTEM] Error: {ex.GetType().Name}: {ex.Message}");
+            if (ex.InnerException is not null)
+            {
+                _logger.Log($"[SYSTEM] Inner: {ex.InnerException.Message}");
+            }
+            _logger.Log("[SYSTEM] Elevators starting at default floor 1 - state will be synced on first movement");
         }
     }
 

@@ -43,8 +43,32 @@ public sealed class SchedulingService
         _pendingCalls.TryAdd(call.Id, call);
         AssignCallToElevator(call, elevators);
 
-        // Persist to database if repository is available
-        _repository?.AddAsync(call).ConfigureAwait(false);
+        // Persist to database if repository is available (fire in background with error handling)
+        PersistCallAsync(call, isNew: true);
+    }
+
+    /// <summary>
+    /// Persists call to database with proper error handling.
+    /// Uses Task.Run to avoid blocking the caller while still handling errors.
+    /// </summary>
+    private void PersistCallAsync(ElevatorCall call, bool isNew)
+    {
+        if (_repository is null) return;
+
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                if (isNew)
+                    await _repository.AddAsync(call);
+                else
+                    await _repository.UpdateAsync(call);
+            }
+            catch (Exception ex)
+            {
+                _logger.Log($"[PERSISTENCE] Failed to persist call {call.Id}: {ex.Message}");
+            }
+        });
     }
 
     /// <summary>
@@ -68,8 +92,8 @@ public sealed class SchedulingService
         _activeCalls.TryAdd(call.Id, call);
         call.PickedUpAt = DateTime.UtcNow;
 
-        // Update persistence
-        _repository?.UpdateAsync(call).ConfigureAwait(false);
+        // Update persistence with proper error handling
+        PersistCallAsync(call, isNew: false);
     }
 
     /// <summary>
@@ -83,8 +107,8 @@ public sealed class SchedulingService
             _activeCalls.TryRemove(call.Id, out _);
             call.CompletedAt = DateTime.UtcNow;
 
-            // Update persistence
-            _repository?.UpdateAsync(call).ConfigureAwait(false);
+            // Update persistence with proper error handling
+            PersistCallAsync(call, isNew: false);
         }
     }
 
@@ -129,8 +153,8 @@ public sealed class SchedulingService
             elevator.AddDestination(call.OriginFloor);
             _logger.LogCallAssigned(call, elevator.Id);
 
-            // Update persistence
-            _repository?.UpdateAsync(call).ConfigureAwait(false);
+            // Update persistence with proper error handling
+            PersistCallAsync(call, isNew: false);
         }
     }
 }

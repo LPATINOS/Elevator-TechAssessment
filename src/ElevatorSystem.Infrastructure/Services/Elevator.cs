@@ -164,8 +164,18 @@ public sealed class Elevator : IElevator
 
         UpdateDirection();
 
-        // Fire-and-forget sync (deboarding is synchronous)
-        _ = SyncStateAsync(CancellationToken.None);
+        // Sync state in background with proper error handling
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await SyncStateAsync(CancellationToken.None);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogElevatorStatus(Id, $"Background sync failed: {ex.Message}");
+            }
+        });
 
         return exiting.Count;
     }
@@ -180,17 +190,22 @@ public sealed class Elevator : IElevator
     /// </summary>
     private async Task SyncStateAsync(CancellationToken cancellationToken)
     {
-        if (_syncService is not null)
+        if (_syncService is null) return;
+
+        try
         {
-            try
-            {
-                await _syncService.SyncElevatorStateAsync(this, cancellationToken);
-            }
-            catch (Exception ex)
-            {
-                // Log but don't fail - state sync is non-critical
-                _logger.LogElevatorStatus(Id, $"Failed to sync state: {ex.Message}");
-            }
+            await _syncService.SyncElevatorStateAsync(this, cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            // Expected during shutdown - don't log
+            throw;
+        }
+        catch (Exception ex)
+        {
+            // Log but don't fail - state sync is non-critical for elevator operation
+            // Include exception type for better debugging
+            _logger.LogElevatorStatus(Id, $"State sync failed ({ex.GetType().Name}): {ex.Message}");
         }
     }
 
