@@ -1,0 +1,25 @@
+# Build results
+**/bin/
+**/obj/
+**/out/
+
+# IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Git
+.git/
+.gitignore
+
+# Docker files (avoid copying into context)
+**/Dockerfile*
+**/docker-compose*
+
+# Documentation
+*.md
+LICENSE
+
+# Test results
+**/TestResults/

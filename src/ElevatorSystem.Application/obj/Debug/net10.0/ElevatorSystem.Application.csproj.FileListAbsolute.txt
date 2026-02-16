@@ -1,0 +1,15 @@
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Application\obj\Debug\net10.0\ElevatorSystem.Application.csproj.AssemblyReference.cache
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Application\obj\Debug\net10.0\ElevatorSystem.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Application\obj\Debug\net10.0\ElevatorSystem.Application.AssemblyInfoInputs.cache
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Application\obj\Debug\net10.0\ElevatorSystem.Application.AssemblyInfo.cs
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Application\obj\Debug\net10.0\ElevatorSystem.Application.csproj.CoreCompileInputs.cache
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Application\bin\Debug\net10.0\ElevatorSystem.Application.deps.json
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Application\bin\Debug\net10.0\ElevatorSystem.Application.dll
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Application\bin\Debug\net10.0\ElevatorSystem.Application.pdb
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Application\bin\Debug\net10.0\ElevatorSystem.Domain.dll
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Application\bin\Debug\net10.0\ElevatorSystem.Domain.pdb
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Application\obj\Debug\net10.0\Elevator.373BEBE6.Up2Date
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Application\obj\Debug\net10.0\ElevatorSystem.Application.dll
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Application\obj\Debug\net10.0\refint\ElevatorSystem.Application.dll
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Application\obj\Debug\net10.0\ElevatorSystem.Application.pdb
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Application\obj\Debug\net10.0\ref\ElevatorSystem.Application.dll

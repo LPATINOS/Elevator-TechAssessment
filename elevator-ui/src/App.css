@@ -1,0 +1,658 @@
+/* ============================================
+   Elevator Control System - Styles
+   ============================================ */
+
+:root {
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --bg-dark: #1e293b;
+  --bg-card: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-color: #475569;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+#root {
+  max-width: 100%;
+  min-height: 100vh;
+  padding: 0;
+  text-align: left;
+}
+
+/* ============================================
+   Login Page
+   ============================================ */
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.login-card {
+  background: var(--bg-card);
+  padding: 2.5rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.login-card h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+}
+
+.login-card h2 {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  font-weight: normal;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+input, select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+button {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  background: var(--primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  padding: 0.75rem;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  color: var(--danger);
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.demo-credentials {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.demo-credentials code {
+  background: var(--bg-dark);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+/* ============================================
+   Dashboard
+   ============================================ */
+
+.dashboard {
+  min-height: 100vh;
+}
+
+.dashboard.loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dashboard-header h1 {
+  font-size: 1.25rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.status-summary {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.status-summary .stat {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.status-summary .stat strong {
+  color: var(--text-primary);
+  margin-right: 0.25rem;
+}
+
+.logout-btn {
+  width: auto;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.logout-btn:hover:not(:disabled) {
+  background: var(--bg-dark);
+  color: var(--text-primary);
+}
+
+.error-banner {
+  padding: 1rem 2rem;
+  background: rgba(239, 68, 68, 0.15);
+  border-bottom: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+.dashboard-content {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   Elevators Section
+   ============================================ */
+
+.elevators-section h2 {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.elevator-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.elevator-card {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+}
+
+.elevator-card.moving {
+  border-color: var(--primary);
+}
+
+.elevator-card.boarding {
+  border-color: var(--warning);
+}
+
+.elevator-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.elevator-header h3 {
+  font-size: 1rem;
+}
+
+.direction {
+  font-size: 1.25rem;
+}
+
+.direction.up {
+  color: var(--success);
+}
+
+.direction.down {
+  color: var(--danger);
+}
+
+.direction.idle {
+  color: var(--text-secondary);
+}
+
+.elevator-shaft {
+  background: var(--bg-dark);
+  border-radius: 8px;
+  padding: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.floor-row {
+  display: flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.floor-row:last-child {
+  border-bottom: none;
+}
+
+.floor-row.current {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.floor-row.destination {
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.floor-number {
+  width: 24px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.floor-indicator {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 20px;
+}
+
+.elevator-car {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--primary);
+  padding: 0.125rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+.elevator-car.boarding {
+  background: var(--warning);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.car-icon {
+  font-size: 0.625rem;
+}
+
+.passenger-count {
+  font-weight: bold;
+}
+
+.stop-marker {
+  color: var(--warning);
+  font-size: 0.75rem;
+}
+
+.elevator-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.state-badge {
+  padding: 0.25rem 0.5rem;
+  background: var(--bg-dark);
+  border-radius: 4px;
+  color: var(--text-secondary);
+}
+
+.floor-badge {
+  padding: 0.25rem 0.5rem;
+  background: var(--primary);
+  border-radius: 4px;
+  color: white;
+}
+
+.destinations {
+  width: 100%;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* ============================================
+   Control Panel
+   ============================================ */
+
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.call-panel, .pending-calls {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 1px solid var(--border-color);
+}
+
+.call-panel h3, .pending-calls h3 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.call-btn {
+  background: var(--success);
+  margin-top: 0.5rem;
+}
+
+.call-btn:hover:not(:disabled) {
+  background: #16a34a;
+}
+
+.quick-calls {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.quick-calls p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.quick-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.quick-buttons button {
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.quick-buttons button:hover:not(:disabled) {
+  background: var(--border-color);
+  color: var(--text-primary);
+}
+
+/* ============================================
+   Simulation Control
+   ============================================ */
+
+.simulation-control {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 1px solid var(--border-color);
+}
+
+.simulation-control h3 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.simulation-status {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.simulation-status .active {
+  color: var(--success);
+}
+
+.simulation-status .inactive {
+  color: var(--text-secondary);
+}
+
+.simulation-btn {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.simulation-btn.start {
+  background: var(--success);
+  color: white;
+  border: none;
+}
+
+.simulation-btn.start:hover {
+  background: #16a34a;
+}
+
+.simulation-btn.stop {
+  background: var(--danger);
+  color: white;
+  border: none;
+}
+
+.simulation-btn.stop:hover {
+  background: #dc2626;
+}
+
+.simulation-info {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+.pending-calls ul {
+  list-style: none;
+}
+
+.pending-calls li {
+  padding: 0.5rem;
+  background: var(--bg-dark);
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.pending-calls .assigned {
+  color: var(--primary);
+  margin-left: 0.5rem;
+}
+
+.no-calls {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+/* ============================================
+   Logs Panel
+   ============================================ */
+
+.logs-panel {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 1px solid var(--border-color);
+  margin-top: 1.5rem;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.logs-panel h3 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.logs-container {
+  background: var(--bg-dark);
+  border-radius: 8px;
+  padding: 0.75rem;
+  max-height: 300px;
+  overflow-y: auto;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 0.75rem;
+}
+
+.log-entry {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.log-entry:last-child {
+  border-bottom: none;
+}
+
+.log-time {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.log-message {
+  flex: 1;
+}
+
+.log-call .log-message {
+  color: var(--success);
+}
+
+.log-assigned .log-message {
+  color: var(--primary);
+}
+
+.log-elevator .log-message {
+  color: var(--warning);
+}
+
+.log-status .log-message {
+  color: var(--text-secondary);
+}
+
+.log-info .log-message {
+  color: var(--text-primary);
+}
+
+.no-logs {
+  color: var(--text-secondary);
+  font-style: italic;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 900px) {
+  .dashboard-content {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .header-actions {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}

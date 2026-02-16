@@ -1,0 +1,11 @@
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Domain\bin\Debug\net10.0\ElevatorSystem.Domain.deps.json
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Domain\bin\Debug\net10.0\ElevatorSystem.Domain.dll
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Domain\bin\Debug\net10.0\ElevatorSystem.Domain.pdb
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Domain\obj\Debug\net10.0\ElevatorSystem.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Domain\obj\Debug\net10.0\ElevatorSystem.Domain.AssemblyInfoInputs.cache
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Domain\obj\Debug\net10.0\ElevatorSystem.Domain.AssemblyInfo.cs
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Domain\obj\Debug\net10.0\ElevatorSystem.Domain.csproj.CoreCompileInputs.cache
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Domain\obj\Debug\net10.0\ElevatorSystem.Domain.dll
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Domain\obj\Debug\net10.0\refint\ElevatorSystem.Domain.dll
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Domain\obj\Debug\net10.0\ElevatorSystem.Domain.pdb
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Domain\obj\Debug\net10.0\ref\ElevatorSystem.Domain.dll

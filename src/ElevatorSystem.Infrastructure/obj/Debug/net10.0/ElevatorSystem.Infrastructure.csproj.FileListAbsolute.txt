@@ -1,0 +1,17 @@
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\obj\Debug\net10.0\ElevatorSystem.Infrastructure.csproj.AssemblyReference.cache
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\obj\Debug\net10.0\ElevatorSystem.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\obj\Debug\net10.0\ElevatorSystem.Infrastructure.AssemblyInfoInputs.cache
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\obj\Debug\net10.0\ElevatorSystem.Infrastructure.AssemblyInfo.cs
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\obj\Debug\net10.0\ElevatorSystem.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\bin\Debug\net10.0\ElevatorSystem.Infrastructure.deps.json
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\bin\Debug\net10.0\ElevatorSystem.Infrastructure.dll
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\bin\Debug\net10.0\ElevatorSystem.Infrastructure.pdb
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\bin\Debug\net10.0\ElevatorSystem.Application.dll
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\bin\Debug\net10.0\ElevatorSystem.Domain.dll
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\bin\Debug\net10.0\ElevatorSystem.Domain.pdb
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\bin\Debug\net10.0\ElevatorSystem.Application.pdb
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\obj\Debug\net10.0\Elevator.61046F69.Up2Date
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\obj\Debug\net10.0\ElevatorSystem.Infrastructure.dll
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\obj\Debug\net10.0\refint\ElevatorSystem.Infrastructure.dll
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\obj\Debug\net10.0\ElevatorSystem.Infrastructure.pdb
+C:\Projects\ElevatorSystemNew\src\ElevatorSystem.Infrastructure\obj\Debug\net10.0\ref\ElevatorSystem.Infrastructure.dll
